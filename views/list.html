@@ -1,0 +1,291 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>中国985/211大学数据库</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Microsoft YaHei', Arial, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            padding: 20px;
+        }
+
+        .container {
+            max-width: 1400px;
+            margin: 0 auto;
+            background: white;
+            border-radius: 15px;
+            box-shadow: 0 10px 40px rgba(0, 0, 0, 0.1);
+            overflow: hidden;
+        }
+
+        .header {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 40px 30px;
+            text-align: center;
+        }
+
+        .header h1 {
+            font-size: 2.5em;
+            margin-bottom: 10px;
+        }
+
+        .header p {
+            font-size: 1.1em;
+            opacity: 0.9;
+        }
+
+        .stats {
+            display: flex;
+            justify-content: center;
+            gap: 40px;
+            margin-top: 20px;
+            flex-wrap: wrap;
+        }
+
+        .stat-item {
+            text-align: center;
+        }
+
+        .stat-item .number {
+            font-size: 2em;
+            font-weight: bold;
+        }
+
+        .stat-item .label {
+            font-size: 0.9em;
+            opacity: 0.9;
+        }
+
+        .content {
+            padding: 30px;
+        }
+
+        .search-bar {
+            margin-bottom: 30px;
+        }
+
+        .search-bar input {
+            width: 100%;
+            padding: 15px 20px;
+            border: 2px solid #e0e0e0;
+            border-radius: 8px;
+            font-size: 16px;
+            transition: border-color 0.3s;
+        }
+
+        .search-bar input:focus {
+            outline: none;
+            border-color: #667eea;
+        }
+
+        .university-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+            gap: 20px;
+        }
+
+        .university-card {
+            background: white;
+            border: 1px solid #e0e0e0;
+            border-radius: 10px;
+            padding: 20px;
+            transition: all 0.3s;
+            cursor: pointer;
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.05);
+        }
+
+        .university-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 8px 25px rgba(0, 0, 0, 0.15);
+            border-color: #667eea;
+        }
+
+        .university-card .name {
+            font-size: 1.3em;
+            font-weight: bold;
+            color: #333;
+            margin-bottom: 10px;
+        }
+
+        .university-card .location {
+            color: #666;
+            font-size: 0.9em;
+            margin-bottom: 10px;
+        }
+
+        .university-card .tags {
+            display: flex;
+            gap: 8px;
+            flex-wrap: wrap;
+        }
+
+        .tag {
+            padding: 4px 12px;
+            border-radius: 15px;
+            font-size: 0.8em;
+            font-weight: bold;
+        }
+
+        .tag-985 {
+            background: linear-gradient(135deg, #f093fb 0%, #f5576c 100%);
+            color: white;
+        }
+
+        .tag-211 {
+            background: linear-gradient(135deg, #4facfe 0%, #00f2fe 100%);
+            color: white;
+        }
+
+        .tag-both {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+        }
+
+        .footer {
+            text-align: center;
+            padding: 20px;
+            color: #999;
+            font-size: 0.9em;
+            border-top: 1px solid #e0e0e0;
+        }
+
+        .no-results {
+            text-align: center;
+            padding: 40px;
+            color: #999;
+            font-size: 1.1em;
+        }
+
+        .loading {
+            text-align: center;
+            padding: 40px;
+            color: #667eea;
+            font-size: 1.2em;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <h1>中国985/211大学数据库</h1>
+            <p>收录中国所有985工程和211工程大学信息</p>
+            <div class="stats" id="stats">
+                <div class="stat-item">
+                    <div class="number" id="total">-</div>
+                    <div class="label">大学总数</div>
+                </div>
+                <div class="stat-item">
+                    <div class="number" id="total985">-</div>
+                    <div class="label">985工程</div>
+                </div>
+                <div class="stat-item">
+                    <div class="number" id="total211">-</div>
+                    <div class="label">211工程</div>
+                </div>
+            </div>
+        </div>
+
+        <div class="content">
+            <div class="search-bar">
+                <input type="text" id="searchInput" placeholder="搜索大学名称或所在地..." oninput="filterUniversities()">
+            </div>
+
+            <div class="university-grid" id="universityGrid">
+                <div class="loading">加载中...</div>
+            </div>
+        </div>
+
+        <div class="footer">
+            <p>© 2026 中国985/211大学数据库 | 数据基于第四轮学科评估</p>
+        </div>
+    </div>
+
+    <script>
+        let universities = [];
+
+        // 页面加载时获取数据
+        window.onload = function() {
+            fetch('/api/universities')
+                .then(response => response.json())
+                .then(data => {
+                    if (data.success) {
+                        universities = data.data;
+                        updateStats(data);
+                        renderUniversities(universities);
+                    } else {
+                        document.getElementById('universityGrid').innerHTML =
+                            '<div class="no-results">数据加载失败</div>';
+                    }
+                })
+                .catch(error => {
+                    console.error('Error:', error);
+                    document.getElementById('universityGrid').innerHTML =
+                        '<div class="no-results">数据加载失败</div>';
+                });
+        };
+
+        // 更新统计数据
+        function updateStats(data) {
+            document.getElementById('total').textContent = data.total;
+            document.getElementById('total985').textContent = data.total985;
+            document.getElementById('total211').textContent = data.total211;
+        }
+
+        // 渲染大学列表
+        function renderUniversities(universitiesData) {
+            const grid = document.getElementById('universityGrid');
+
+            if (universitiesData.length === 0) {
+                grid.innerHTML = '<div class="no-results">暂无数据</div>';
+                return;
+            }
+
+            grid.innerHTML = universitiesData.map(u => `
+                <div class="university-card"
+                     data-name="${u.name}"
+                     data-location="${u.province}${u.city}"
+                     onclick="window.location.href='/university/${u.id}'">
+                    <div class="name">${u.name}</div>
+                    <div class="location">📍 ${u.province} ${u.city}</div>
+                    <div class="tags">
+                        ${getTags(u)}
+                    </div>
+                </div>
+            `).join('');
+        }
+
+        // 生成标签
+        function getTags(university) {
+            if (university.is_985 === '是' && university.is_211 === '是') {
+                return '<span class="tag tag-both">985/211</span>';
+            } else if (university.is_985 === '是') {
+                return '<span class="tag tag-985">985</span>';
+            } else if (university.is_211 === '是') {
+                return '<span class="tag tag-211">211</span>';
+            }
+            return '';
+        }
+
+        // 过滤大学
+        function filterUniversities() {
+            const searchText = document.getElementById('searchInput').value.toLowerCase();
+            const filtered = universities.filter(u => {
+                const name = u.name.toLowerCase();
+                const location = `${u.province}${u.city}`.toLowerCase();
+                return name.includes(searchText) || location.includes(searchText);
+            });
+            renderUniversities(filtered);
+        }
+    </script>
+</body>
+</html>

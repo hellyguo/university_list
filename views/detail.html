@@ -1,0 +1,617 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title id="pageTitle">大学详情</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Microsoft YaHei', Arial, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            padding: 20px;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            background: white;
+            border-radius: 15px;
+            box-shadow: 0 10px 40px rgba(0, 0, 0, 0.1);
+            overflow: hidden;
+        }
+
+        .header {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 40px 30px;
+            position: relative;
+        }
+
+        .back-btn {
+            display: inline-block;
+            color: white;
+            text-decoration: none;
+            padding: 10px 20px;
+            background: rgba(255, 255, 255, 0.2);
+            border-radius: 20px;
+            margin-bottom: 20px;
+            transition: all 0.3s;
+        }
+
+        .back-btn:hover {
+            background: rgba(255, 255, 255, 0.3);
+        }
+
+        .university-title {
+            font-size: 2.5em;
+            font-weight: bold;
+            margin-bottom: 15px;
+        }
+
+        .university-meta {
+            display: flex;
+            gap: 20px;
+            flex-wrap: wrap;
+            font-size: 1.1em;
+        }
+
+        .meta-item {
+            display: flex;
+            align-items: center;
+            gap: 5px;
+        }
+
+        .tags {
+            margin-top: 20px;
+            display: flex;
+            gap: 10px;
+            flex-wrap: wrap;
+        }
+
+        .tag {
+            padding: 8px 20px;
+            border-radius: 20px;
+            font-weight: bold;
+            color: white;
+        }
+
+        .tag-985 {
+            background: linear-gradient(135deg, #f093fb 0%, #f5576c 100%);
+        }
+
+        .tag-211 {
+            background: linear-gradient(135deg, #4facfe 0%, #00f2fe 100%);
+        }
+
+        .tag-both {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+        }
+
+        .content {
+            padding: 30px;
+        }
+
+        .section {
+            margin-bottom: 40px;
+        }
+
+        .section-title {
+            font-size: 1.5em;
+            color: #333;
+            margin-bottom: 20px;
+            padding-bottom: 10px;
+            border-bottom: 3px solid #667eea;
+        }
+
+        .info-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 20px;
+        }
+
+        .info-item {
+            background: #f8f9fa;
+            padding: 15px;
+            border-radius: 8px;
+            border-left: 4px solid #667eea;
+        }
+
+        .info-label {
+            color: #666;
+            font-size: 0.9em;
+            margin-bottom: 5px;
+        }
+
+        .info-value {
+            color: #333;
+            font-size: 1.1em;
+            font-weight: bold;
+        }
+
+        .ministry-card {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 25px;
+            border-radius: 10px;
+            box-shadow: 0 4px 15px rgba(102, 126, 234, 0.3);
+        }
+
+        .ministry-card .ministry-name {
+            font-size: 1.5em;
+            font-weight: bold;
+            margin-bottom: 10px;
+        }
+
+        .ministry-card .ministry-type {
+            font-size: 1.1em;
+            opacity: 0.9;
+            margin-bottom: 15px;
+        }
+
+        .ministry-card .ministry-date {
+            font-size: 0.9em;
+            opacity: 0.8;
+        }
+
+        .majors-table {
+            width: 100%;
+            border-collapse: collapse;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+            border-radius: 8px;
+            overflow: hidden;
+        }
+
+        .majors-table thead {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+        }
+
+        .majors-table th,
+        .majors-table td {
+            padding: 12px 15px;
+            text-align: left;
+            border-bottom: 1px solid #e0e0e0;
+        }
+
+        .majors-table tbody tr:hover {
+            background: #f8f9fa;
+        }
+
+        .rank-a-plus {
+            color: #f5576c;
+            font-weight: bold;
+        }
+
+        .rank-a {
+            color: #667eea;
+            font-weight: bold;
+        }
+
+        .rank-a-minus {
+            color: #4facfe;
+            font-weight: bold;
+        }
+
+        .history-timeline {
+            position: relative;
+            padding-left: 30px;
+        }
+
+        .history-item {
+            position: relative;
+            padding-bottom: 25px;
+            border-left: 3px solid #667eea;
+            padding-left: 20px;
+        }
+
+        .history-item::before {
+            content: '';
+            position: absolute;
+            left: -8px;
+            top: 0;
+            width: 13px;
+            height: 13px;
+            background: #667eea;
+            border-radius: 50%;
+            border: 3px solid white;
+            box-shadow: 0 2px 5px rgba(0, 0, 0, 0.2);
+        }
+
+        .history-year {
+            font-size: 1.3em;
+            font-weight: bold;
+            color: #667eea;
+            margin-bottom: 5px;
+        }
+
+        .history-type {
+            display: inline-block;
+            padding: 4px 12px;
+            background: #667eea;
+            color: white;
+            border-radius: 15px;
+            font-size: 0.85em;
+            margin-bottom: 8px;
+        }
+
+        .history-details {
+            color: #666;
+            font-size: 0.95em;
+            line-height: 1.6;
+        }
+
+        .history-details .detail-row {
+            margin: 3px 0;
+        }
+
+        .history-details .detail-label {
+            color: #999;
+            margin-right: 8px;
+        }
+
+        .empty-section {
+            text-align: center;
+            padding: 30px;
+            color: #999;
+            font-size: 1.1em;
+            background: #f8f9fa;
+            border-radius: 8px;
+        }
+
+        .stats-summary {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 15px;
+            margin-top: 20px;
+        }
+
+        .stat-box {
+            background: #f8f9fa;
+            padding: 20px;
+            border-radius: 10px;
+            text-align: center;
+            border: 2px solid #667eea;
+        }
+
+        .stat-box .stat-number {
+            font-size: 2em;
+            font-weight: bold;
+            color: #667eea;
+        }
+
+        .stat-box .stat-label {
+            color: #666;
+            font-size: 0.9em;
+            margin-top: 5px;
+        }
+
+        .loading {
+            text-align: center;
+            padding: 40px;
+            color: #667eea;
+            font-size: 1.2em;
+        }
+
+        .error {
+            text-align: center;
+            padding: 40px;
+            color: #f5576c;
+            font-size: 1.2em;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <a href="/" class="back-btn">← 返回大学列表</a>
+            <div class="university-title" id="universityTitle">加载中...</div>
+            <div class="university-meta" id="universityMeta"></div>
+            <div class="tags" id="tags"></div>
+        </div>
+
+        <div class="content" id="content">
+            <div class="loading">加载中...</div>
+        </div>
+    </div>
+
+    <script>
+        // 获取URL参数
+        const urlParams = new URLSearchParams(window.location.search);
+        const universityId = window.location.pathname.split('/').pop();
+
+        // 页面加载时获取数据
+        window.onload = function() {
+            if (universityId) {
+                loadUniversityDetail(universityId);
+            } else {
+                window.location.href = '/';
+            }
+        };
+
+        // 加载大学详情
+        function loadUniversityDetail(id) {
+            fetch(`/api/university/${id}`)
+                .then(response => response.json())
+                .then(data => {
+                    if (data.success) {
+                        renderUniversityDetail(data.data);
+                    } else {
+                        showError(data.error || '加载失败');
+                    }
+                })
+                .catch(error => {
+                    console.error('Error:', error);
+                    showError('数据加载失败');
+                });
+        }
+
+        // 渲染大学详情
+        function renderUniversityDetail(university) {
+            // 更新标题
+            document.getElementById('pageTitle').textContent = university.info.name;
+            document.getElementById('universityTitle').textContent = university.info.name;
+
+            // 更新元信息
+            const metaHtml = `
+                <div class="meta-item">📍 ${university.info.province} ${university.info.city}</div>
+                ${university.info.founded_year ? `<div class="meta-item">🎓 建校于 ${university.info.founded_year}年</div>` : ''}
+            `;
+            document.getElementById('universityMeta').innerHTML = metaHtml;
+
+            // 更新标签
+            const tagsHtml = getTagsHtml(university.info);
+            document.getElementById('tags').innerHTML = tagsHtml;
+
+            // 渲染内容
+            const contentHtml = `
+                ${renderInfoSection(university)}
+                ${renderMinistrySection(university)}
+                ${renderMajorsSection(university)}
+                ${renderHistorySection(university)}
+                ${renderMinistryHistorySection(university)}
+            `;
+            document.getElementById('content').innerHTML = contentHtml;
+        }
+
+        // 生成标签HTML
+        function getTagsHtml(info) {
+            if (info.is_985 === '是' && info.is_211 === '是') {
+                return '<span class="tag tag-985">985工程</span><span class="tag tag-211">211工程</span>';
+            } else if (info.is_985 === '是') {
+                return '<span class="tag tag-985">985工程</span>';
+            } else if (info.is_211 === '是') {
+                return '<span class="tag tag-211">211工程</span>';
+            }
+            return '';
+        }
+
+        // 渲染基础信息
+        function renderInfoSection(university) {
+            return `
+                <div class="section">
+                    <h2 class="section-title">📊 基础信息</h2>
+                    <div class="info-grid">
+                        <div class="info-item">
+                            <div class="info-label">大学名称</div>
+                            <div class="info-value">${university.info.name}</div>
+                        </div>
+                        <div class="info-item">
+                            <div class="info-label">所在省份</div>
+                            <div class="info-value">${university.info.province}</div>
+                        </div>
+                        <div class="info-item">
+                            <div class="info-label">所在城市</div>
+                            <div class="info-value">${university.info.city}</div>
+                        </div>
+                        <div class="info-item">
+                            <div class="info-label">建校年份</div>
+                            <div class="info-value">${university.info.founded_year || '未知'}</div>
+                        </div>
+                        <div class="info-item">
+                            <div class="info-label">985工程</div>
+                            <div class="info-value">${university.info.is_985}</div>
+                        </div>
+                        <div class="info-item">
+                            <div class="info-label">211工程</div>
+                            <div class="info-value">${university.info.is_211}</div>
+                        </div>
+                    </div>
+                </div>
+            `;
+        }
+
+        // 渲染部委隶属
+        function renderMinistrySection(university) {
+            if (!university.ministry) return '';
+
+            return `
+                <div class="section">
+                    <h2 class="section-title">🏛️ 部委隶属</h2>
+                    <div class="ministry-card">
+                        <div class="ministry-name">${university.ministry.ministry_name}</div>
+                        <div class="ministry-type">隶属类型：${university.ministry.affiliation_type}</div>
+                        <div class="ministry-date">起始时间：${university.ministry.start_date}</div>
+                    </div>
+                </div>
+            `;
+        }
+
+        // 渲染优势专业
+        function renderMajorsSection(university) {
+            if (!university.majors || university.majors.length === 0) {
+                return `
+                    <div class="section">
+                        <h2 class="section-title">🎓 优势专业</h2>
+                        <div class="empty-section">暂无优势专业数据</div>
+                    </div>
+                `;
+            }
+
+            const aPlusCount = university.majors.filter(m => m.major_level === 'A+').length;
+            const aCount = university.majors.filter(m => m.major_level === 'A').length;
+            const aMinusCount = university.majors.filter(m => m.major_level === 'A-').length;
+
+            return `
+                <div class="section">
+                    <h2 class="section-title">🎓 优势专业（第四轮学科评估）</h2>
+                    <div class="stats-summary">
+                        <div class="stat-box">
+                            <div class="stat-number">${university.majors.length}</div>
+                            <div class="stat-label">优势专业总数</div>
+                        </div>
+                        <div class="stat-box">
+                            <div class="stat-number">${aPlusCount}</div>
+                            <div class="stat-label">A+学科</div>
+                        </div>
+                        <div class="stat-box">
+                            <div class="stat-number">${aCount}</div>
+                            <div class="stat-label">A学科</div>
+                        </div>
+                        <div class="stat-box">
+                            <div class="stat-number">${aMinusCount}</div>
+                            <div class="stat-label">A-学科</div>
+                        </div>
+                    </div>
+
+                    <table class="majors-table" style="margin-top: 25px;">
+                        <thead>
+                            <tr>
+                                <th>专业名称</th>
+                                <th>等级</th>
+                                <th>学科门类</th>
+                                <th>评估排名</th>
+                                <th>专业代码</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            ${university.majors.map(major => `
+                                <tr>
+                                    <td>${major.major_name}</td>
+                                    <td>${getRankClass(major.major_level, major.major_level)}</td>
+                                    <td>${major.discipline_category}</td>
+                                    <td>${major.evaluation_ranking}</td>
+                                    <td>${major.major_code}</td>
+                                </tr>
+                            `).join('')}
+                        </tbody>
+                    </table>
+                </div>
+            `;
+        }
+
+        // 渲染历史沿革
+        function renderHistorySection(university) {
+            if (!university.history || university.history.length === 0) {
+                return `
+                    <div class="section">
+                        <h2 class="section-title">📜 历史沿革</h2>
+                        <div class="empty-section">暂无历史沿革数据</div>
+                    </div>
+                `;
+            }
+
+            return `
+                <div class="section">
+                    <h2 class="section-title">📜 历史沿革</h2>
+                    <div class="history-timeline">
+                        ${university.history.map(event => `
+                            <div class="history-item">
+                                <div class="history-year">${event.event_year}</div>
+                                <span class="history-type">${event.event_type}</span>
+                                <div class="history-details">
+                                    ${event.old_name || event.new_name ? `
+                                        <div class="detail-row">
+                                            <span class="detail-label">名称变更：</span>
+                                            ${event.old_name || '-'} → ${event.new_name || '-'}
+                                        </div>
+                                    ` : ''}
+                                    ${event.before_ministry || event.after_ministry ? `
+                                        <div class="detail-row">
+                                            <span class="detail-label">部委变更：</span>
+                                            ${event.before_ministry || '-'} → ${event.after_ministry || '-'}
+                                        </div>
+                                    ` : ''}
+                                    ${event.before_location || event.after_location ? `
+                                        <div class="detail-row">
+                                            <span class="detail-label">位置变更：</span>
+                                            ${event.before_location || '-'} → ${event.after_location || '-'}
+                                        </div>
+                                    ` : ''}
+                                </div>
+                            </div>
+                        `).join('')}
+                    </div>
+                </div>
+            `;
+        }
+
+        // 渲染部委直属历史
+        function renderMinistryHistorySection(university) {
+            if (!university.ministryHistory || university.ministryHistory.length === 0) return '';
+
+            return `
+                <div class="section">
+                    <h2 class="section-title">🏛️ 部委直属历史</h2>
+                    <div class="history-timeline">
+                        ${university.ministryHistory.map(history => `
+                            <div class="history-item">
+                                <div class="history-year">${history.start_date.substring(0, 4)}</div>
+                                <div class="history-details">
+                                    <div class="detail-row">
+                                        <span class="detail-label">部委名称：</span>
+                                        <strong>${history.ministry_name}</strong>
+                                    </div>
+                                    <div class="detail-row">
+                                        <span class="detail-label">隶属类型：</span>
+                                        ${history.affiliation_type}
+                                    </div>
+                                    <div class="detail-row">
+                                        <span class="detail-label">起止时间：</span>
+                                        ${history.start_date} 至 ${history.end_date || '至今'}
+                                    </div>
+                                    ${history.notes ? `
+                                        <div class="detail-row">
+                                            <span class="detail-label">备注：</span>
+                                            ${history.notes}
+                                        </div>
+                                    ` : ''}
+                                </div>
+                            </div>
+                        `).join('')}
+                    </div>
+                </div>
+            `;
+        }
+
+        // 获取等级样式
+        function getRankClass(level, text) {
+            if (level === 'A+') {
+                return `<span class="rank-a-plus">${text}</span>`;
+            } else if (level === 'A') {
+                return `<span class="rank-a">${text}</span>`;
+            } else {
+                return `<span class="rank-a-minus">${text}</span>`;
+            }
+        }
+
+        // 显示错误
+        function showError(message) {
+            document.getElementById('universityTitle').textContent = '加载失败';
+            document.getElementById('content').innerHTML = `
+                <div class="error">
+                    ${message}
+                    <br><br>
+                    <a href="/" style="color: #667eea;">返回首页</a>
+                </div>
+            `;
+        }
+    </script>
+</body>
+</html>
