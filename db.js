@@ -139,14 +139,56 @@ async function getMinistryHistory(universityId) {
     return await query(sql, [universityId]);
 }
 
+// 获取城市生活成本
+async function getCityLivingCost(city) {
+    const sql = `
+        SELECT
+            city,
+            province,
+            cost_level,
+            avg_rent,
+            avg_meal,
+            monthly_expense
+        FROM city_living_cost
+        WHERE city = ?
+    `;
+    return await get(sql, [city]);
+}
+
+// 获取大学住宿条件
+async function getAccommodation(universityId) {
+    const sql = `
+        SELECT
+            dorm_type,
+            CASE WHEN has_air_conditioning = 1 THEN '是' ELSE '否' END as has_air_conditioning,
+            CASE WHEN has_bathroom = 1 THEN '是' ELSE '否' END as has_bathroom,
+            CASE WHEN has_balcony = 1 THEN '是' ELSE '否' END as has_balcony,
+            CASE WHEN has_water_heater = 1 THEN '是' ELSE '否' END as has_water_heater,
+            CASE WHEN has_washing_machine = 1 THEN '是' ELSE '否' END as has_washing_machine,
+            CASE WHEN has_elevator = 1 THEN '是' ELSE '否' END as has_elevator,
+            CASE WHEN has_wifi = 1 THEN '是' ELSE '否' END as has_wifi,
+            floor_type,
+            bed_type,
+            area,
+            cost_per_year,
+            notes
+        FROM accommodation
+        WHERE university_id = ?
+    `;
+    return await get(sql, [universityId]);
+}
+
 // 获取完整大学信息
 async function getUniversityDetail(universityId) {
-    const [info, ministry, majors, history, ministryHistory] = await Promise.all([
+    const [info, ministry, majors, history, ministryHistory, livingCost, accommodation] = await Promise.all([
         getUniversityInfo(universityId),
         getMinistryAffiliation(universityId),
         getAdvantageMajors(universityId),
         getUniversityHistory(universityId),
-        getMinistryHistory(universityId)
+        getMinistryHistory(universityId),
+        // 根据大学信息获取城市生活成本
+        getUniversityInfo(universityId).then(u => u ? getCityLivingCost(u.city) : null),
+        getAccommodation(universityId)
     ]);
 
     return {
@@ -154,7 +196,9 @@ async function getUniversityDetail(universityId) {
         ministry,
         majors,
         history,
-        ministryHistory
+        ministryHistory,
+        livingCost,
+        accommodation
     };
 }
 
@@ -168,5 +212,7 @@ module.exports = {
     getAdvantageMajors,
     getUniversityHistory,
     getMinistryHistory,
+    getCityLivingCost,
+    getAccommodation,
     getUniversityDetail
 };

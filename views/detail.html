@@ -305,6 +305,76 @@
             color: #f5576c;
             font-size: 1.2em;
         }
+
+        .cost-cards {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 20px;
+            margin-top: 20px;
+        }
+
+        .cost-card {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 25px;
+            border-radius: 10px;
+            text-align: center;
+            box-shadow: 0 4px 15px rgba(102, 126, 234, 0.3);
+        }
+
+        .cost-icon {
+            font-size: 2.5em;
+            margin-bottom: 10px;
+        }
+
+        .cost-label {
+            font-size: 0.9em;
+            opacity: 0.9;
+            margin-bottom: 5px;
+        }
+
+        .cost-value {
+            font-size: 1.5em;
+            font-weight: bold;
+        }
+
+        .facilities-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
+            gap: 15px;
+            margin-top: 20px;
+        }
+
+        .facility-item {
+            background: #f8f9fa;
+            padding: 20px;
+            border-radius: 10px;
+            text-align: center;
+            border: 2px solid #e0e0e0;
+            transition: all 0.3s;
+        }
+
+        .facility-item:hover {
+            border-color: #667eea;
+            transform: translateY(-3px);
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+        }
+
+        .facility-icon {
+            font-size: 2em;
+            margin-bottom: 8px;
+        }
+
+        .facility-label {
+            font-size: 0.9em;
+            color: #666;
+            margin-bottom: 5px;
+        }
+
+        .facility-status {
+            font-size: 1.1em;
+            font-weight: bold;
+        }
     </style>
 </head>
 <body>
@@ -373,6 +443,8 @@
             const contentHtml = `
                 ${renderInfoSection(university)}
                 ${renderMinistrySection(university)}
+                ${renderLivingCostSection(university)}
+                ${renderAccommodationSection(university)}
                 ${renderMajorsSection(university)}
                 ${renderHistorySection(university)}
                 ${renderMinistryHistorySection(university)}
@@ -439,6 +511,125 @@
                         <div class="ministry-type">隶属类型：${university.ministry.affiliation_type}</div>
                         <div class="ministry-date">起始时间：${university.ministry.start_date}</div>
                     </div>
+                </div>
+            `;
+        }
+
+        // 渲染城市生活成本
+        function renderLivingCostSection(university) {
+            if (!university.livingCost) {
+                return `
+                    <div class="section">
+                        <h2 class="section-title">💰 城市生活成本</h2>
+                        <div class="empty-section">暂无生活成本数据</div>
+                    </div>
+                `;
+            }
+
+            const cost = university.livingCost;
+            const costLevelColors = {
+                '高': '#f5576c',
+                '中高': '#ff7f50',
+                '中': '#ffa500',
+                '中低': '#4facfe',
+                '低': '#667eea'
+            };
+            const levelColor = costLevelColors[cost.cost_level] || '#667eea';
+
+            return `
+                <div class="section">
+                    <h2 class="section-title">💰 城市生活成本（${cost.city}）</h2>
+                    <div class="info-grid" style="margin-bottom: 20px;">
+                        <div class="info-item">
+                            <div class="info-label">所在城市</div>
+                            <div class="info-value">${cost.city}</div>
+                        </div>
+                        <div class="info-item">
+                            <div class="info-label">生活成本等级</div>
+                            <div class="info-value" style="color: ${levelColor}; font-weight: bold;">${cost.cost_level || '未知'}</div>
+                        </div>
+                    </div>
+                    <div class="cost-cards">
+                        <div class="cost-card">
+                            <div class="cost-icon">🏠</div>
+                            <div class="cost-label">平均租金</div>
+                            <div class="cost-value">¥${cost.avg_rent ? cost.avg_rent.toLocaleString() : '未知'}/月</div>
+                        </div>
+                        <div class="cost-card">
+                            <div class="cost-icon">🍜</div>
+                            <div class="cost-label">平均餐费</div>
+                            <div class="cost-value">¥${cost.avg_meal ? cost.avg_meal : '未知'}/餐</div>
+                        </div>
+                        <div class="cost-card">
+                            <div class="cost-icon">💸</div>
+                            <div class="cost-label">月均生活费</div>
+                            <div class="cost-value">¥${cost.monthly_expense ? cost.monthly_expense.toLocaleString() : '未知'}/月</div>
+                        </div>
+                    </div>
+                </div>
+            `;
+        }
+
+        // 渲染住宿条件
+        function renderAccommodationSection(university) {
+            if (!university.accommodation) {
+                return `
+                    <div class="section">
+                        <h2 class="section-title">🏫 住宿条件</h2>
+                        <div class="empty-section">暂无住宿数据</div>
+                    </div>
+                `;
+            }
+
+            const acc = university.accommodation;
+
+            return `
+                <div class="section">
+                    <h2 class="section-title">🏫 学校住宿条件</h2>
+                    <div class="info-grid" style="margin-bottom: 20px;">
+                        <div class="info-item">
+                            <div class="info-label">宿舍类型</div>
+                            <div class="info-value">${acc.dorm_type || '未知'}</div>
+                        </div>
+                        <div class="info-item">
+                            <div class="info-label">床铺类型</div>
+                            <div class="info-value">${acc.bed_type || '未知'}</div>
+                        </div>
+                        <div class="info-item">
+                            <div class="info-label">宿舍面积</div>
+                            <div class="info-value">${acc.area ? acc.area + '㎡' : '未知'}</div>
+                        </div>
+                        <div class="info-item">
+                            <div class="info-label">年住宿费</div>
+                            <div class="info-value">¥${acc.cost_per_year ? acc.cost_per_year.toLocaleString() : '未知'}</div>
+                        </div>
+                    </div>
+                    <div class="facilities-grid">
+                        ${renderFacility('❄️', '空调', acc.has_air_conditioning)}
+                        ${renderFacility('🚿', '独立卫浴', acc.has_bathroom)}
+                        ${renderFacility('🌅', '阳台', acc.has_balcony)}
+                        ${renderFacility('🚰', '热水器', acc.has_water_heater)}
+                        ${renderFacility('🧺', '洗衣机', acc.has_washing_machine)}
+                        ${renderFacility('🛗', '电梯', acc.has_elevator)}
+                        ${renderFacility('📶', 'WiFi', acc.has_wifi)}
+                        ${renderFacility('🏗️', '地板类型', acc.floor_type)}
+                    </div>
+                    ${acc.notes ? `<div class="notes" style="margin-top: 20px; padding: 15px; background: #f8f9fa; border-radius: 8px; color: #666;">💡 备注：${acc.notes}</div>` : ''}
+                </div>
+            `;
+        }
+
+        // 渲染设施项
+        function renderFacility(icon, label, value) {
+            const hasFacility = value === '是';
+            const color = hasFacility ? '#667eea' : '#ccc';
+            const status = hasFacility ? '✓ 有' : '✗ 无';
+
+            return `
+                <div class="facility-item">
+                    <div class="facility-icon" style="color: ${color};">${icon}</div>
+                    <div class="facility-label">${label}</div>
+                    <div class="facility-status" style="color: ${color};">${status}</div>
                 </div>
             `;
         }
