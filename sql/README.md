@@ -1,39 +1,72 @@
 # 大学历史数据库 - SQL脚本归档
 
-本目录包含所有数据库相关的SQL脚本文件，按功能和用途分类整理。
+本目录包含所有数据库相关的SQL脚本文件，按统一的命名规范整理。
 
 ## 目录结构
 
 ```
 sql/
-├── schema/                    # 数据库表结构定义
-│   ├── create_tables.sql     # 基础表结构
-│   └── create_living_info_tables.sql  # 生活信息表结构
+├── schema/                                       # 📊 表结构定义目录
+│   ├── create_table_universities.sql            # 大学基础表结构
+│   └── create_table_living_info.sql              # 生活信息表结构
 │
-├── data/                      # 数据插入脚本
-│   ├── insert_985_universities.sql           # 985工程大学数据
-│   ├── insert_211_universities.sql           # 211工程大学数据
-│   ├── insert_ministry_history.sql            # 部委直属历史
-│   ├── insert_current_ministry.sql            # 当前部委隶属
-│   ├── insert_advantage_majors.sql            # 优势专业数据
-│   ├── insert_university_history_final.sql    # 历史沿革
-│   ├── insert_city_living_cost.sql            # 城市生活成本
-│   ├── insert_accommodation.sql               # 住宿条件数据
-│   ├── city_living_cost_data.sql              # 生活成本数据导出
-│   ├── accommodation_data.sql                  # 住宿条件数据导出
-│   └── university_list.sql                   # 大学列表查询
+├── data/                                         # 📝 数据插入脚本目录
+│   ├── insert_table_universities_985.sql         # 985工程大学数据
+│   ├── insert_table_universities_211.sql         # 211工程大学数据
+│   ├── insert_table_advantage_majors.sql         # 优势专业数据
+│   ├── insert_table_ministry_affiliation_history.sql   # 部委直属历史
+│   ├── insert_table_current_ministry_affiliation.sql   # 当前部委隶属
+│   ├── insert_table_university_history.sql        # 历史沿革
+│   ├── insert_table_city_living_cost.sql         # 城市生活成本
+│   ├── insert_table_accommodation.sql             # 住宿条件数据
+│   ├── export_table_city_living_cost.sql         # 生活成本数据导出
+│   ├── export_table_accommodation.sql             # 住宿条件数据导出
+│   └── university_list.sql                      # 大学列表查询
 │
-└── README.md                  # 本文件
+├── README.md                                     # 📖 本文档
+└── ../install.sh                                 # 🚀 快速安装脚本
 ```
+
+## 命名规范
+
+### 📊 Schema 文件命名
+格式：`create_table_[表名].sql`
+
+| 文件名 | 说明 | 表名 |
+|--------|------|------|
+| `create_table_universities.sql` | 大学基础表结构 | universities |
+| `create_table_living_info.sql` | 生活信息表结构 | city_living_cost, accommodation |
+
+### 📝 Insert 文件命名
+格式：`insert_table_[表名].sql`
+
+| 文件名 | 说明 | 表名 |
+|--------|------|------|
+| `insert_table_universities_985.sql` | 985工程大学 | universities |
+| `insert_table_universities_211.sql` | 211工程大学 | universities |
+| `insert_table_advantage_majors.sql` | 优势专业 | advantage_majors |
+| `insert_table_ministry_affiliation_history.sql` | 部委直属历史 | ministry_affiliation_history |
+| `insert_table_current_ministry_affiliation.sql` | 当前部委隶属 | current_ministry_affiliation |
+| `insert_table_university_history.sql` | 历史沿革 | university_history |
+| `insert_table_city_living_cost.sql` | 城市生活成本 | city_living_cost |
+| `insert_table_accommodation.sql` | 住宿条件 | accommodation |
+
+### 📦 Export 文件命名
+格式：`export_table_[表名].sql`
+
+| 文件名 | 说明 | 表名 |
+|--------|------|------|
+| `export_table_city_living_cost.sql` | 生活成本导出 | city_living_cost |
+| `export_table_accommodation.sql` | 住宿条件导出 | accommodation |
 
 ## 文件说明
 
 ### 📁 schema/ 目录 - 数据库表结构
 
-#### 1. create_tables.sql (5.2KB)
-**基础表结构定义文件**
+#### 1. create_table_universities.sql (122行, 5.2KB)
+**大学基础表结构定义**
 
-包含以下表的完整结构定义：
+包含以下表的完整结构：
 - `universities` - 大学基础信息表
 - `university_history` - 历史沿革
 - `ministry_affiliation_history` - 部委直属历史
@@ -43,40 +76,40 @@ sql/
 
 **使用方法：**
 ```bash
-sqlite3 university.db < sql/schema/create_tables.sql
+sqlite3 university.db < sql/schema/create_table_universities.sql
 ```
 
-#### 2. create_living_info_tables.sql (1.8KB)
-**生活信息表结构定义文件**
+#### 2. create_table_living_info.sql (38行, 1.8KB)
+**生活信息表结构定义**
 
-包含以下表的完整结构定义：
+包含以下表的完整结构：
 - `city_living_cost` - 城市生活成本
 - `accommodation` - 学校住宿条件
 
 **使用方法：**
 ```bash
-sqlite3 university.db < sql/schema/create_living_info_tables.sql
+sqlite3 university.db < sql/schema/create_table_living_info.sql
 ```
 
 ### 📁 data/ 目录 - 数据插入脚本
 
-#### 基础数据文件
+#### 🏫 大学基础数据
 
-##### 1. insert_985_universities.sql (2.3KB)
+##### 1. insert_table_universities_985.sql (76行, 2.3KB)
 **985工程大学数据**
 
 - 插入39所985工程大学基础信息
 - 包含：名称、省份、城市、985/211标识
 
-##### 2. insert_211_universities.sql (4.2KB)
+##### 2. insert_table_universities_211.sql (133行, 4.2KB)
 **211工程大学数据**
 
 - 插入73所非985的211工程大学基础信息
 - 与985大学合并共109所211工程大学
 
-#### 专业信息文件
+#### 🎓 专业信息数据
 
-##### 3. insert_advantage_majors.sql (14KB)
+##### 3. insert_table_advantage_majors.sql (218行, 14KB)
 **优势专业数据**
 
 - 基于2026年第四轮学科评估结果
@@ -84,40 +117,40 @@ sqlite3 university.db < sql/schema/create_living_info_tables.sql
 - 涵盖A+、A、A-等级
 - 包括：专业名称、等级、学科门类、评估排名、专业代码
 
-##### 4. university_list.sql (8.3KB)
+##### 4. university_list.sql (190行, 8.3KB)
 **大学列表查询脚本**
 
 - 查询所有大学的基本信息
 - 可用于快速查看大学概况
 
-#### 部委隶属文件
+#### 🏛️ 部委隶属数据
 
-##### 5. insert_ministry_history.sql (11KB)
+##### 5. insert_table_ministry_affiliation_history.sql (193行, 11KB)
 **部委直属历史数据**
 
 - 记录各大学历史上部委隶属关系变化
 - 99条历史记录
 - 包含：部委名称、隶属类型、起止时间、备注
 
-##### 6. insert_current_ministry.sql (7.0KB)
+##### 6. insert_table_current_ministry_affiliation.sql (123行, 7.0KB)
 **当前部委隶属信息**
 
 - 记录各大学当前的部委隶属关系
 - 102条记录
 - 包含：教育部、工信部、中科院等各部委
 
-#### 历史沿革文件
+#### 📜 历史沿革
 
-##### 7. insert_university_history_final.sql (11KB)
+##### 7. insert_table_university_history.sql (108行, 11KB)
 **大学历史沿革数据**
 
 - 记录15所重点大学的历史沿革
 - 79条历史记录
 - 包含：建校、更名、合并、迁址、院系调整、隶属变更等事件
 
-#### 生活信息文件
+#### 💰 生活信息数据
 
-##### 8. insert_city_living_cost.sql (11KB)
+##### 8. insert_table_city_living_cost.sql (200行, 11KB)
 **城市生活成本数据**
 
 - 包含主要城市的生活成本信息
@@ -128,10 +161,10 @@ sqlite3 university.db < sql/schema/create_living_info_tables.sql
   - 深圳：高成本，¥4,000/月租金，¥3,400/月生活费
   - 南京：中高成本，¥3,000/月租金，¥2,600/月生活费
   - 厦门：中高成本，¥2,800/月租金，¥2,600/月生活费
-  - 福州：中等成本，¥2,100/月租金，¥2,200/月生活费
   - 杭州：中高成本，¥3,200/月租金，¥2,800/月生活费
+  - 福州：中等成本，¥2,100/月租金，¥2,200/月生活费
 
-##### 9. insert_accommodation.sql (16KB)
+##### 9. insert_table_accommodation.sql (178行, 16KB)
 **学校住宿条件数据**
 
 - 109所大学的住宿条件完整数据
@@ -143,26 +176,21 @@ sqlite3 university.db < sql/schema/create_living_info_tables.sql
   - 985大学：¥1,200/年
   - 211大学：¥1,000/年
 
-#### 数据导出文件
+#### 📦 数据导出文件
 
-##### 10. city_living_cost_data.sql (1.4KB)
+##### 10. export_table_city_living_cost.sql (21行, 1.4KB)
 **城市生活成本数据导出**
 
 - 完整的表结构 + 数据导出
 - 可直接用于创建表并导入数据
 - 包含8个城市的生活成本数据
 
-##### 11. accommodation_data.sql (19KB)
+##### 11. export_table_accommodation.sql (137行, 19KB)
 **住宿条件数据导出**
 
 - 完整的表结构 + 数据导出
 - 可直接用于创建表并导入数据
 - 包含109所大学的住宿条件数据
-
-##### 历史文件（已废弃，仅供参考）
-
-- `insert_university_history_fixed.sql` - 修复版本
-- `insert_university_history.sql` - 原始版本
 
 ## 数据统计
 
@@ -206,53 +234,109 @@ sqlite3 university.db < sql/schema/create_living_info_tables.sql
 
 ## 使用方法
 
-### 方式一：完整创建数据库
+### 方式一：使用快速安装脚本（推荐）
 
 ```bash
-# 1. 创建新数据库
-sqlite3 university.db
-
-# 2. 导入表结构
-sqlite3 university.db < sql/schema/create_tables.sql
-sqlite3 university.db < sql/schema/create_living_info_tables.sql
-
-# 3. 导入数据（按顺序）
-# 基础数据
-sqlite3 university.db < sql/data/insert_985_universities.sql
-sqlite3 university.db < sql/data/insert_211_universities.sql
-
-# 专业信息
-sqlite3 university.db < sql/data/insert_advantage_majors.sql
-
-# 部委隶属
-sqlite3 university.db < sql/data/insert_ministry_history.sql
-sqlite3 university.db < sql/data/insert_current_ministry.sql
-
-# 历史沿革
-sqlite3 university.db < sql/data/insert_university_history_final.sql
-
-# 生活信息
-sqlite3 university.db < sql/data/insert_city_living_cost.sql
-sqlite3 university.db < sql/data/insert_accommodation.sql
+# 一键安装
+./install.sh
 ```
 
-### 方式二：使用导出的完整数据
+### 方式二：手动安装
+
+```bash
+# 1. 创建表结构
+sqlite3 university.db < sql/schema/create_table_universities.sql
+sqlite3 university.db < sql/schema/create_table_living_info.sql
+
+# 2. 导入数据（按顺序）
+# 基础数据
+sqlite3 university.db < sql/data/insert_table_universities_985.sql
+sqlite3 university.db < sql/data/insert_table_universities_211.sql
+
+# 专业信息
+sqlite3 university.db < sql/data/insert_table_advantage_majors.sql
+
+# 部委隶属
+sqlite3 university.db < sql/data/insert_table_ministry_affiliation_history.sql
+sqlite3 university.db < sql/data/insert_table_current_ministry_affiliation.sql
+
+# 历史沿革
+sqlite3 university.db < sql/data/insert_table_university_history.sql
+
+# 生活信息
+sqlite3 university.db < sql/data/insert_table_city_living_cost.sql
+sqlite3 university.db < sql/data/insert_table_accommodation.sql
+```
+
+### 方式三：使用导出的完整数据
 
 ```bash
 # 直接导入包含表结构和数据的完整文件
-sqlite3 university.db < sql/data/city_living_cost_data.sql
-sqlite3 university.db < sql/data/accommodation_data.sql
+sqlite3 university.db < sql/data/export_table_city_living_cost.sql
+sqlite3 university.db < sql/data/export_table_accommodation.sql
 ```
 
-### 方式三：快速查询
+## 文件统计
 
-```bash
-# 使用大学列表查询脚本
-sqlite3 university.db < sql/data/university_list.sql
+| 目录 | 文件数 | 总行数 | 总大小 |
+|------|--------|--------|--------|
+| schema/ | 2 | 160 | 7.0KB |
+| data/ | 12 | 1,577 | 127KB |
+| **总计** | **14** | **1,737** | **134KB** |
 
-# 或者直接在数据库中查询
-sqlite3 university.db "SELECT name, province, city FROM universities WHERE is_985 = 1 ORDER BY province, name;"
-```
+### 按类型统计
+
+| 类型 | 文件数 | 总行数 |
+|------|--------|--------|
+| create_table | 2 | 160 |
+| insert_table | 9 | 1,389 |
+| export_table | 2 | 158 |
+| 其他 | 1 | 190 |
+| **总计** | **14** | **1,897** |
+
+## 命名规范总结
+
+### Create 文件
+- 前缀：`create_table_`
+- 用途：定义表结构
+- 位置：`schema/` 目录
+
+### Insert 文件
+- 前缀：`insert_table_`
+- 用途：插入数据
+- 位置：`data/` 目录
+
+### Export 文件
+- 前缀：`export_table_`
+- 用途：导出完整数据（结构+数据）
+- 位置：`data/` 目录
+
+### 其他文件
+- 无前缀
+- 用途：查询脚本、临时文件等
+- 位置：`data/` 目录
+
+## 主要城市生活成本对比
+
+| 城市 | 省份 | 成本等级 | 平均租金 | 平均餐费 | 月均生活费 | 大学数量 |
+|------|------|----------|----------|----------|------------|----------|
+| 上海 | 上海 | 高 | ¥4,800/月 | ¥38/餐 | ¥3,800/月 | 10 |
+| 北京 | 北京 | 高 | ¥4,500/月 | ¥35/餐 | ¥3,500/月 | 25 |
+| 深圳 | 广东 | 高 | ¥4,000/月 | ¥35/餐 | ¥3,400/月 | 0 |
+| 广州 | 广东 | 高 | ¥3,800/月 | ¥32/餐 | ¥3,200/月 | 4 |
+| 南京 | 江苏 | 中高 | ¥3,000/月 | ¥28/餐 | ¥2,600/月 | 8 |
+| 杭州 | 浙江 | 中高 | ¥3,200/月 | ¥30/餐 | ¥2,800/月 | 1 |
+| 厦门 | 福建 | 中高 | ¥2,800/月 | ¥28/餐 | ¥2,600/月 | 1 |
+| 福州 | 福建 | 中 | ¥2,100/月 | ¥24/餐 | ¥2,200/月 | 1 |
+
+## 住宿条件统计
+
+- **空调覆盖率**: 绝大多数学校配备空调（4人间为主）
+- **宿舍类型**: 以4人间为主，部分学校有6人间
+- **住宿费用**:
+  - 985大学: 约¥1,200/年
+  - 211大学: 约¥1,000/年
+- **独立卫浴**: 大部分4人间配备独立卫浴
 
 ## 数据特点
 
@@ -293,10 +377,11 @@ sqlite3 university.db "SELECT name, province, city FROM universities WHERE is_98
 ## 更新记录
 
 ### 2026-01-13
-- ✅ 创建schema和data子目录，分离表结构和数据
-- ✅ 补充北京/上海/南京/广州/深圳/福州/厦门生活成本数据
-- ✅ 导出生活成本和住宿条件数据到完整SQL文件
-- ✅ 整理并更新README文档
+- ✅ 统一文件命名为 `create_table_xxx` 和 `insert_table_xxx` 格式
+- ✅ 分离表结构和数据文件到不同目录
+- ✅ 添加 `export_table_xxx` 导出文件
+- ✅ 清理冗余的历史文件
+- ✅ 更新README文档，完善命名规范说明
 
 ### 2026-01-12
 - ✅ 创建基础表结构
@@ -314,6 +399,7 @@ sqlite3 university.db "SELECT name, province, city FROM universities WHERE is_98
 3. **数据来源**: 生活成本数据仅供参考，实际费用可能因个人情况而异
 4. **数据更新**: 建议定期更新以保持数据时效性
 5. **数据备份**: 建议定期备份数据库文件
+6. **命名规范**: 新增文件请遵循统一的命名规范
 
 ## 技术支持
 

@@ -25,61 +25,61 @@ echo "开始创建数据库..."
 echo ""
 
 # 1. 创建表结构
-echo "步骤 1/6: 创建基础表结构..."
-sqlite3 "$DB_NAME" < sql/schema/create_tables.sql
+echo "步骤 1/6: 创建大学基础表结构..."
+sqlite3 "$DB_NAME" < sql/schema/create_table_universities.sql
 if [ $? -eq 0 ]; then
-    echo "✓ 基础表结构创建成功"
+    echo "  ✓ 大学基础表结构创建成功"
 else
-    echo "✗ 基础表结构创建失败"
+    echo "  ✗ 大学基础表结构创建失败"
     exit 1
 fi
 
 # 2. 创建生活信息表结构
 echo "步骤 2/6: 创建生活信息表结构..."
-sqlite3 "$DB_NAME" < sql/schema/create_living_info_tables.sql
+sqlite3 "$DB_NAME" < sql/schema/create_table_living_info.sql
 if [ $? -eq 0 ]; then
-    echo "✓ 生活信息表结构创建成功"
+    echo "  ✓ 生活信息表结构创建成功"
 else
-    echo "✗ 生活信息表结构创建失败"
+    echo "  ✗ 生活信息表结构创建失败"
     exit 1
 fi
 
 # 3. 导入985大学数据
 echo "步骤 3/6: 导入985工程大学数据..."
-sqlite3 "$DB_NAME" < sql/data/insert_985_universities.sql
+sqlite3 "$DB_NAME" < sql/data/insert_table_universities_985.sql
 if [ $? -eq 0 ]; then
-    echo "✓ 985大学数据导入成功"
+    echo "  ✓ 985大学数据导入成功"
 else
-    echo "✗ 985大学数据导入失败"
+    echo "  ✗ 985大学数据导入失败"
     exit 1
 fi
 
 # 4. 导入211大学数据
 echo "步骤 4/6: 导入211工程大学数据..."
-sqlite3 "$DB_NAME" < sql/data/insert_211_universities.sql
+sqlite3 "$DB_NAME" < sql/data/insert_table_universities_211.sql
 if [ $? -eq 0 ]; then
-    echo "✓ 211大学数据导入成功"
+    echo "  ✓ 211大学数据导入成功"
 else
-    echo "✗ 211大学数据导入失败"
+    echo "  ✗ 211大学数据导入失败"
     exit 1
 fi
 
 # 5. 导入专业和部委数据
 echo "步骤 5/6: 导入优势专业和部委隶属数据..."
-sqlite3 "$DB_NAME" < sql/data/insert_advantage_majors.sql
-sqlite3 "$DB_NAME" < sql/data/insert_ministry_history.sql
-sqlite3 "$DB_NAME" < sql/data/insert_current_ministry.sql
-sqlite3 "$DB_NAME" < sql/data/insert_university_history_final.sql
-echo "✓ 专业和部委数据导入成功"
+sqlite3 "$DB_NAME" < sql/data/insert_table_advantage_majors.sql
+sqlite3 "$DB_NAME" < sql/data/insert_table_ministry_affiliation_history.sql
+sqlite3 "$DB_NAME" < sql/data/insert_table_current_ministry_affiliation.sql
+sqlite3 "$DB_NAME" < sql/data/insert_table_university_history.sql
+echo "  ✓ 专业和部委数据导入成功"
 
 # 6. 导入生活信息数据
 echo "步骤 6/6: 导入生活信息数据..."
-sqlite3 "$DB_NAME" < sql/data/insert_city_living_cost.sql
-sqlite3 "$DB_NAME" < sql/data/insert_accommodation.sql
+sqlite3 "$DB_NAME" < sql/data/insert_table_city_living_cost.sql
+sqlite3 "$DB_NAME" < sql/data/insert_table_accommodation.sql
 if [ $? -eq 0 ]; then
-    echo "✓ 生活信息数据导入成功"
+    echo "  ✓ 生活信息数据导入成功"
 else
-    echo "✗ 生活信息数据导入失败"
+    echo "  ✗ 生活信息数据导入失败"
     exit 1
 fi
 
